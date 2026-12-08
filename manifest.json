@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "雨课堂 AI 助手",
+  "version": "1.3.1",
+  "minimum_chrome_version": "116",
+  "description": "雨课堂课堂自动答题 Chrome 插件 — 支持单选/多选/主观题，AI 智能作答",
+  "permissions": [
+    "activeTab",
+    "alarms",
+    "power",
+    "storage",
+    "tabs",
+    "offscreen",
+    "downloads",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "*://*.yuketang.cn/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.yuketang.cn/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=400">
+  <title>雨课堂 AI 助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- ===== 头部 ===== -->
+  <header class="header">
+    <div class="header-left">
+      <img src="../icons/icon48.png" alt="icon" class="header-icon">
+      <div>
+        <h1 class="header-title">雨课堂 AI 助手</h1>
+        <p class="header-subtitle" id="statusText">未启动</p>
+      </div>
+    </div>
+    <div class="toggle-wrap">
+      <label class="toggle" for="toggleSwitch">
+        <input type="checkbox" id="toggleSwitch">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </header>
+
+  <label class="sound-setting" for="soundEnabled">
+    题目响铃提醒
+    <span class="toggle">
+      <input type="checkbox" role="switch" id="soundEnabled" checked disabled>
+      <span class="toggle-slider"></span>
+    </span>
+  </label>
+
+  <section class="recording-panel" aria-label="课堂录音">
+    <div class="recording-heading"><strong>🎙 课堂录音</strong><span id="recordingTimer">00:00:00 / 02:30:00</span></div>
+    <p id="recordingStatus" role="status">麦克风录音 · 结束后自动下载 WAV</p>
+    <button class="save-btn" id="recordingToggle" type="button" disabled>开始录音</button>
+    <div class="recording-links">
+      <button id="recordingSettings" type="button">麦克风授权 / 恢复录音</button>
+      <button id="recordingDownloads" type="button">查看下载</button>
+    </div>
+  </section>
+
+  <!-- ===== 设置区 ===== -->
+  <section class="settings">
+    <div id="apiSettings">
+      <div class="field">
+        <label for="apiKey">API Key</label>
+        <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxx" autocomplete="off">
+        <button class="eye-btn" id="toggleApiKeyVisibility" title="显示/隐藏">👁</button>
+      </div>
+
+      <div class="field">
+        <label for="baseUrl">API Base URL</label>
+        <input type="url" id="baseUrl" placeholder="https://llmapi.paratera.com/v1/">
+      </div>
+
+      <div class="field">
+        <label for="model">模型名称</label>
+        <input type="text" id="model" placeholder="GLM-4.6V">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="submitThreshold">
+        自动提交阈值
+        <span class="field-value" id="thresholdValue">20s</span>
+      </label>
+      <input type="range" id="submitThreshold" min="5" max="60" step="5" value="20">
+    </div>
+
+    <button class="save-btn" id="saveBtn">💾 保存设置</button>
+    <p class="save-msg" id="saveMsg"></p>
+  </section>
+
+  <!-- ===== 日志区 ===== -->
+  <section class="log-section">
+    <div class="log-header">
+      <span>📋 运行日志</span>
+      <button class="log-clear-btn" id="clearLogsBtn">清空</button>
+    </div>
+    <div class="log-box" id="logBox">
+      <p class="log-empty">暂无日志</p>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+  <script src="../recording/popup.js"></script>
+</body>
+</html>

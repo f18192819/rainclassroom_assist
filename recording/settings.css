@@ -1,0 +1,14 @@
+:root { color-scheme: dark; font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; color: #e0e0ef; background: #0f0f1a; }
+body { margin: 0; padding: 40px 24px; }
+main { max-width: 720px; margin: auto; }
+h1 { font-size: 30px; margin: 8px 0 14px; }
+h2 { font-size: 18px; margin-top: 0; }
+p, li { font-size: 14px; line-height: 1.8; color: #bbbcd2; }
+.eyebrow { color: #aaa7ff; }
+section { background: #19192d; border: 1px solid #30304e; border-radius: 12px; padding: 24px; margin-top: 24px; }
+button { background: #6366f1; color: white; border: 1px solid #777aff; border-radius: 7px; padding: 10px 16px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: wait; }
+button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.secondary { background: transparent; color: #bcbdff; }
+.recording-item { border-top: 1px solid #30304e; padding: 16px 0; overflow-wrap: anywhere; }
+[role="status"] { color: #b8b8ff; }

@@ -1,0 +1,19 @@
+# Secrets & local environment files
+.env
+.env.*
+
+# Legacy / local-only documentation with sensitive screenshots
+readme.pdf
+
+# Chrome extension packaging artifacts & private keys
+*.crx
+*.pem
+*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

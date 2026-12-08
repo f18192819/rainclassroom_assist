@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>课堂录音设置</title><link rel="stylesheet" href="settings.css"></head>
+<body><main>
+  <p class="eyebrow">雨课堂 AI 助手</p>
+  <h1>课堂录音</h1>
+  <p>使用麦克风记录线下课堂。点击插件中的“开始录音”开启，结束后自动保存为 WAV 音频，并显示在 Chrome 下载列表中。每小时约占 173 MB。</p>
+  <section><h2>首次使用：允许麦克风</h2>
+    <p>点击下方按钮，然后在浏览器提示中允许访问麦克风。授权成功后，回到插件弹窗点击“开始录音”。</p>
+    <button id="authorize" type="button">授权并检测麦克风</button>
+    <p id="permissionStatus" role="status"></p>
+  </section>
+  <section><h2>录音与保存</h2>
+    <ul><li>只录制麦克风声音；录音与自动答题开关互相独立。</li><li>关闭插件弹窗或此设置页不会停止录音。</li><li>最长 2 小时 30 分钟，到时自动结束并下载；也可以随时点击“结束并保存录音”。</li><li>文件保存到浏览器默认下载文件夹；可从右上角下载列表打开。</li><li>录音期间请保持 Chrome 运行，避免电脑休眠。浏览器退出或扩展重新加载会中断录音；已经暂存的部分可在下方恢复。</li></ul>
+  </section>
+  <section><h2>恢复未保存的录音</h2><p>下载失败或录音意外中断时，已暂存的音频会保留在本机。恢复文件可能缺少中断前最后几秒的声音。</p>
+    <button id="refresh" class="secondary" type="button">刷新列表</button>
+    <p id="recoveryStatus" role="status"></p><div id="recordings"></div>
+  </section>
+</main><script src="storage.js"></script><script src="settings.js"></script></body>
+</html>
