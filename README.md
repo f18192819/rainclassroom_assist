@@ -1,10 +1,10 @@
 # 荷塘雨课堂 AI 助手 (Rain Classroom AI Assistant)
 
-[![Manifest V3](https://img.shields.io/badge/Chrome%20Extension-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](manifest.json)
+[![Manifest V3](https://img.shields.io/badge/Extension-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](manifest.json)
 [![Version](https://img.shields.io/badge/Version-1.3.1-6366F1)](manifest.json)
-[![Chrome](https://img.shields.io/badge/Chrome-116%2B-34A853)](manifest.json)
+[![Chrome & Edge](https://img.shields.io/badge/Chrome%20%2F%20Edge-116%2B-34A853)](manifest.json)
 
-一款面向 **雨课堂（`*.yuketang.cn`）** 网页端的 Chrome 浏览器扩展（Manifest V3），提供 **课堂 PPT 自动跟踪与题目响铃提醒**、**多模态大模型 AI 辅助答题** 以及 **独立本地课堂麦克风录音（支持断点缓存与自动保存 WAV）** 功能。
+一款面向 **雨课堂（`*.yuketang.cn`）** 网页端的 Chromium 浏览器扩展（Manifest V3，支持 **Chrome 116+** 与 **Microsoft Edge 116+**），提供 **课堂 PPT 自动跟踪与题目响铃提醒**、**多模态大模型 AI 辅助答题** 以及 **独立本地课堂麦克风录音（支持断点缓存与自动保存 WAV）** 功能。
 
 > **免责声明**：本项目仅用于技术学习、课堂防漏题提醒与线下课堂录音复习等辅助场景。使用前请遵守所在学校及课程的相关规定，因不当使用产生的任何后果均由使用者自行承担。
 
@@ -33,9 +33,15 @@
 
 ---
 
-## 环境要求
+## 环境要求与浏览器兼容性
 
-- **浏览器**：Google Chrome **116 及以上**（或同内核 Chromium 浏览器，需支持 Manifest V3 `offscreen` 与 `AudioWorklet`）
+| 浏览器 | 支持情况 | 说明 |
+| --- | --- | --- |
+| **Google Chrome 116+** | ✅ 完全支持 | 推荐环境，支持全部自动答题与本地录音功能 |
+| **Microsoft Edge 116+** | ✅ 支持 | 同属 Chromium 内核，无需修改代码，直接在 `edge://extensions/` 加载即可 |
+| **其他 Chromium 116+ 浏览器** | ✅ 理论支持 | 如 Brave、Arc 等支持 Manifest V3 `offscreen` 与 `AudioWorklet` 的浏览器 |
+| **Mozilla Firefox** | ❌ 暂不支持 | 扩展依赖 Chromium 专属的 `offscreen`、`power` 与 `service_worker` 机制，暂未适配 Firefox |
+
 - **AI 接口（仅自动答题需要）**：任意兼容 OpenAI `/chat/completions` 格式的 API Key；强烈推荐使用 **支持视觉理解的多模态模型**（如 `GLM-4.6V`、`Qwen-VL`、`GPT-4o` 等），因为雨课堂多数题干与公式以 PPT 图像呈现。
 
 ---
@@ -46,12 +52,11 @@
    ```bash
    git clone https://github.com/f18192819/rainclassroon_assist.git
    ```
-2. 打开 Chrome 浏览器，在地址栏输入并访问：
-   ```text
-   chrome://extensions/
-   ```
-3. 打开右上角的 **开发者模式（Developer mode）**。
-4. 点击 **加载已解压的扩展程序（Load unpacked）**，选择本项目根目录（包含 `manifest.json` 的文件夹）。
+2. 打开 Chrome 或 Edge 浏览器，在地址栏输入并访问扩展管理页：
+   - Chrome：`chrome://extensions/`
+   - Edge：`edge://extensions/`
+3. 打开 **开发者模式 / 开发人员模式（Developer mode）**。
+4. 点击 **加载已解压的扩展程序 / 加载解压缩的扩展（Load unpacked）**，选择本项目根目录（包含 `manifest.json` 的文件夹）。
 5. 建议在浏览器右上角扩展列表中将 **雨课堂 AI 助手** 固定（Pin）到工具栏，方便随时查看状态与日志。
 
 ---
@@ -126,6 +131,7 @@
 
 ## 注意事项
 
-- **更新扩展后请刷新页面**：在 `chrome://extensions/` 中点击重新加载扩展后，请刷新已打开的雨课堂标签页，确保内容脚本正常重新挂载。
-- **录音期间保持浏览器运行**：请保持 Chrome 运行并避免电脑休眠；关闭浏览器、禁用或重载扩展会中断录音。恢复暂存录音前请勿清除扩展数据或卸载扩展。
+- **更新扩展后请刷新页面**：在 `chrome://extensions/` 或 `edge://extensions/` 中点击重新加载扩展后，请刷新已打开的雨课堂标签页，确保内容脚本正常重新挂载。
+- **Edge 睡眠标签页提示**：若在 Microsoft Edge 中开启了“效率模式 / 睡眠标签页”，建议将 `yuketang.cn` 加入「永不将这些网站置于睡眠状态」，避免后台长时间监控被节流。
+- **录音期间保持浏览器运行**：请保持浏览器运行并避免电脑休眠；关闭浏览器、禁用或重载扩展会中断录音。恢复暂存录音前请勿清除扩展数据或卸载扩展。
 - **密钥与数据安全**：`API Key` 仅保存在本地浏览器存储中，只会被发送到您自行配置的 `API Base URL`；切勿将包含真实密钥的文件提交到公开代码仓库。
