@@ -50,7 +50,7 @@
 
 1. 克隆本仓库或点击右上角 `Code -> Download ZIP` 并解压到本地目录：
    ```bash
-   git clone https://github.com/f18192819/rainclassroon_assist.git
+   git clone https://github.com/f18192819/rainclassroom_assist.git
    ```
 2. 打开 Chrome 或 Edge 浏览器，在地址栏输入并访问扩展管理页：
    - Chrome：`chrome://extensions/`
