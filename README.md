@@ -1,4 +1,4 @@
-# 雨课堂 AI 助手 (Rain Classroom AI Assistant)
+# 荷塘雨课堂 AI 助手 (Rain Classroom AI Assistant)
 
 [![Manifest V3](https://img.shields.io/badge/Chrome%20Extension-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](manifest.json)
 [![Version](https://img.shields.io/badge/Version-1.3.1-6366F1)](manifest.json)
